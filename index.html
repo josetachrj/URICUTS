@@ -5,221 +5,586 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UriCutz Barber Studio | Tu imagen, mi arte</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías Premium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
   <style>
-    body { background-color: #0b0b0b; color: #f5f5f5; font-family: system-ui, -apple-system, sans-serif; }
-    .olive-accent { color: #95a844; }
-    .bg-olive { background-color: #8b9d3e; color: #0b0b0b; }
-    .bg-olive:hover { background-color: #9eb347; }
-    .border-olive { border-color: #8b9d3e; }
+    :root {
+      --olive: #95a844;
+      --olive-bright: #acc24e;
+      --bg-dark: #080808;
+    }
+    body {
+      background-color: var(--bg-dark);
+      color: #f4f4f5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-serif-display {
+      font-family: 'Playfair Display', serif;
+    }
+    .olive-accent { color: var(--olive); }
+    .bg-olive {
+      background: linear-gradient(135deg, #95a844 0%, #788835 100%);
+      color: #080808;
+    }
+    .bg-olive:hover {
+      background: linear-gradient(135deg, #acc24e 0%, #8b9d3e 100%);
+      box-shadow: 0 0 25px rgba(149, 168, 68, 0.35);
+    }
+    .glass-card {
+      background: rgba(20, 20, 22, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card:hover {
+      border-color: rgba(149, 168, 68, 0.45);
+      transform: translateY(-4px);
+    }
+    /* Animaciones de entrada al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Tabs activos */
+    .tab-btn.active {
+      background-color: #95a844;
+      color: #080808;
+      font-weight: 700;
+      box-shadow: 0 4px 15px rgba(149, 168, 68, 0.25);
+    }
+    /* Textura sutil de fondo */
+    .noise-bg {
+      background-image: radial-gradient(rgba(149, 168, 68, 0.08) 1px, transparent 0);
+      background-size: 32px 32px;
+    }
   </style>
 </head>
-<body class="antialiased">
+<body class="antialiased selection:bg-[#95a844] selection:text-black">
 
-  <!-- NAVEGACIÓN -->
-  <header class="fixed w-full top-0 z-50 bg-black/90 backdrop-blur border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-      <a href="#" class="text-xl font-extrabold tracking-wider">
-        Uri<span class="olive-accent">Cutz</span> <span class="text-xs font-normal tracking-widest text-zinc-400 block sm:inline">BARBER STUDIO</span>
+  <!-- NAVEGACIÓN FLOTANTE -->
+  <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 py-4 px-4">
+    <div class="max-w-6xl mx-auto flex justify-between items-center rounded-2xl px-5 py-3 transition-all duration-300" id="nav-container">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-olive flex items-center justify-center font-serif-display font-bold text-lg text-black shadow-md">
+          U
+        </div>
+        <div>
+          <span class="text-lg font-bold tracking-wider block leading-none">
+            Uri<span class="olive-accent">Cutz</span>
+          </span>
+          <span class="text-[10px] tracking-[0.25em] text-zinc-400 uppercase block mt-0.5">Barber Studio</span>
+        </div>
       </a>
-      <nav class="hidden md:flex space-x-6 text-sm text-zinc-300">
-        <a href="#nosotros" class="hover:text-white">Estudio</a>
-        <a href="#servicios" class="hover:text-white">Servicios</a>
-        <a href="#galeria" class="hover:text-white">Galería</a>
-        <a href="#contacto" class="hover:text-white">Ubicación y Horarios</a>
+
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-zinc-300">
+        <a href="#nosotros" class="hover:text-[#95a844] transition">El Estudio</a>
+        <a href="#servicios" class="hover:text-[#95a844] transition">Servicios</a>
+        <a href="#galeria" class="hover:text-[#95a844] transition">Galería</a>
+        <a href="#contacto" class="hover:text-[#95a844] transition">Ubicación</a>
       </nav>
-      <a href="#reservar" class="bg-olive font-bold text-sm px-4 py-2 rounded transition">Agendar cita</a>
+
+      <a href="#reservar" class="bg-olive font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition duration-300">
+        Reservar cita
+      </a>
     </div>
   </header>
 
   <!-- 1. PORTADA (HERO) -->
-  <section class="relative min-h-screen flex items-center justify-center text-center px-4 pt-20 bg-cover bg-center" 
-           style="background-image: linear-gradient(rgba(0,0,0,0.78), rgba(11,11,11,1)), url('img/fondo.jpg');">
-    <div class="max-w-3xl">
-      <span class="inline-block border border-olive/60 bg-zinc-900/90 text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-5 olive-accent font-semibold">
-        Agenda abierta • Álvaro Obregón, CDMX
-      </span>
-      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-3">
-        UriCutz Barber Studio
+  <section class="relative min-h-screen flex items-center justify-center text-center px-4 pt-24 pb-16 bg-cover bg-center bg-fixed" 
+           style="background-image: linear-gradient(to bottom, rgba(8,8,8,0.68) 0%, rgba(8,8,8,0.85) 65%, #080808 100%), url('img/fachada.jpg');">
+    
+    <!-- Resplandor ambiental sutil -->
+    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(149,168,68,0.12)_0%,transparent_65%)]"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 border border-[#95a844]/40 bg-black/70 backdrop-blur-md text-xs uppercase tracking-[0.2em] px-4 py-2 rounded-full mb-6 text-zinc-200">
+        <span class="w-2 h-2 rounded-full bg-[#95a844] animate-pulse"></span>
+        Agenda Abierta • Álvaro Obregón, CDMX
+      </div>
+
+      <h1 class="font-serif-display text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-4 text-white">
+        UriCutz <span class="block sm:inline italic font-normal olive-accent">Barber Studio</span>
       </h1>
-      <p class="text-xl md:text-2xl olive-accent font-medium italic mb-6">
-        “Tu imagen, mi arte.”
+
+      <p class="text-lg sm:text-xl text-zinc-300 font-light tracking-wide mb-8 max-w-xl mx-auto">
+        “Tu imagen, mi arte.” — Cortes de precisión, desvanecidos limpios y atención personalizada sin filas.
       </p>
-      <p class="text-zinc-300 text-base md:text-lg mb-8 max-w-xl mx-auto">
-        Especialistas en desvanecidos limpios, textura y cortes modernos. Aparta tu lugar en línea sin esperar filas.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="#reservar" class="bg-olive font-bold px-8 py-3.5 rounded text-base transition">Agendar tu cita</a>
-        <a href="#servicios" class="border border-zinc-700 hover:border-white px-8 py-3.5 rounded text-base transition">Ver precios</a>
-      </div>
-    </div>
-  </section>
 
-  <!-- AVISO DE POLÍTICA DE CITA -->
-  <div class="bg-zinc-900 border-y border-olive/40 py-4 px-4 text-center">
-    <p class="text-sm text-zinc-200 max-w-3xl mx-auto">
-      <span class="bg-olive text-xs font-bold uppercase px-2 py-0.5 rounded mr-2">Aviso importante</span>
-      Debido a la <strong>alta demanda en el mes de diciembre</strong>, para confirmar y apartar tu espacio en agenda será necesario realizar un <strong>anticipo previo</strong>. Esto garantiza tu horario.
-    </p>
-  </div>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="#reservar" class="w-full sm:w-auto bg-olive font-bold px-8 py-4 rounded-xl text-base transition duration-300 flex items-center justify-center gap-2">
+          <span>Agendar mi espacio</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+        <a href="#galeria" class="w-full sm:w-auto glass-card text-white font-medium px-8 py-4 rounded-xl text-base transition duration-300">
+          Explorar cortes
+        </a>
+      </div>
 
-  <!-- 2. ESTUDIO Y BARBERO -->
-  <section id="nosotros" class="py-20 px-4 max-w-6xl mx-auto border-b border-zinc-900">
-    <div class="grid md:grid-cols-2 gap-12 items-center">
-      <div>
-        <span class="text-xs uppercase tracking-widest olive-accent font-bold">Sobre el estudio</span>
-        <h2 class="text-3xl font-bold mt-1 mb-4">Precisión y detalle detrás de cada corte</h2>
-        <p class="text-zinc-400 leading-relaxed mb-6">
-          En <strong>UriCutz Barber Studio</strong>, dirigido por <strong>Uriel Anaya</strong>, cada servicio está pensado para resaltar tu estilo personal en un ambiente cómodo, limpio y puntual en Álvaro Obregón.
-        </p>
-        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-zinc-800">
-          <div>
-            <p class="text-2xl font-bold olive-accent">100%</p>
-            <p class="text-xs text-zinc-400 uppercase">Atención personalizada</p>
-          </div>
-          <div>
-            <p class="text-2xl font-bold olive-accent">Cita</p>
-            <p class="text-xs text-zinc-400 uppercase">Horario garantizado</p>
-          </div>
-          <div>
-            <p class="text-2xl font-bold olive-accent">CDMX</p>
-            <p class="text-xs text-zinc-400 uppercase">Álvaro Obregón</p>
-          </div>
-        </div>
-      </div>
-      <div class="rounded-xl overflow-hidden border border-zinc-800">
-        <img src="img/corte1.jpeg" alt="Trabajo en UriCutz Barber Studio" class="w-full h-80 object-cover">
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. SERVICIOS Y PRECIOS -->
-  <section id="servicios" class="py-20 px-4 max-w-5xl mx-auto">
-    <div class="text-center mb-12">
-      <h2 class="text-3xl font-bold mb-2">Servicios y Precios</h2>
-      <p class="text-zinc-400">Calidad profesional a precio justo.</p>
-    </div>
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="bg-zinc-900/70 border border-olive/50 p-6 rounded-xl flex justify-between items-start">
-        <div>
-          <h3 class="text-xl font-bold">Corte de cabello</h3>
-          <p class="text-sm text-zinc-400 mt-1">Taper Fade, Low Fade, Mid Fade, tijera y texturizado con acabado limpio a navaja.</p>
-          <span class="inline-block text-xs olive-accent mt-3">⏱ 45 min • Incluye styling</span>
-        </div>
-        <span class="text-3xl font-extrabold olive-accent">$150</span>
-      </div>
-      <div class="bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl flex justify-between items-start">
-        <div>
-          <h3 class="text-xl font-bold">Corte + Barba</h3>
-          <p class="text-sm text-zinc-400 mt-1">Desvanecido completo más perfilado y rebaje de barba con toalla.</p>
-          <span class="inline-block text-xs text-zinc-500 mt-3">⏱ 60 min</span>
-        </div>
-        <span class="text-xl font-bold text-zinc-400">Consultar</span>
-      </div>
-      <div class="bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl flex justify-between items-start">
-        <div>
-          <h3 class="text-xl font-bold">Arreglo de barba y ceja</h3>
-          <p class="text-sm text-zinc-400 mt-1">Definición de contornos con navaja y productos hidratantes.</p>
-          <span class="inline-block text-xs text-zinc-500 mt-3">⏱ 30 min</span>
-        </div>
-        <span class="text-xl font-bold text-zinc-400">Consultar</span>
-      </div>
-      <div class="bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl flex justify-between items-start">
-        <div>
-          <h3 class="text-xl font-bold">Diseño / Grecas</h3>
-          <p class="text-sm text-zinc-400 mt-1">Líneas y detalles personalizados añadidos a tu corte.</p>
-          <span class="inline-block text-xs text-zinc-500 mt-3">⏱ 15 min extra</span>
-        </div>
-        <span class="text-xl font-bold text-zinc-400">Consultar</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. GALERÍA DE CORTES REALES -->
-  <section id="galeria" class="py-20 px-4 bg-zinc-950 border-y border-zinc-900">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-10">
-        <h2 class="text-3xl font-bold mb-2">Galería de Cortes</h2>
-        <p class="text-zinc-400">Resultados reales realizados en UriCutz.</p>
-      </div>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <img src="img/corte1.jpeg" class="rounded-lg h-72 w-full object-cover border border-zinc-800 hover:scale-[1.02] transition" alt="Taper Fade UriCutz">
-        <img src="img/corte2.jpeg" class="rounded-lg h-72 w-full object-cover border border-zinc-800 hover:scale-[1.02] transition" alt="Low Fade Textura UriCutz">
-        <img src="img/corte3.jpeg" class="rounded-lg h-72 w-full object-cover border border-zinc-800 hover:scale-[1.02] transition" alt="Mid Fade UriCutz">
-        <img src="img/corte4.jpeg" class="rounded-lg h-72 w-full object-cover border border-zinc-800 hover:scale-[1.02] transition" alt="Fade Clásico UriCutz">
-      </div>
-      <div class="text-center mt-8">
-        <a href="https://www.instagram.com/uri.cutz?cnvx=MWljM2UzdzJvMXJzdA==" target="_blank" class="inline-block border border-zinc-700 hover:border-olive px-6 py-2.5 rounded-full text-sm text-zinc-300 transition">
-          Ver más trabajos en Instagram (@uricutz)
+      <!-- Indicador de scroll -->
+      <div class="mt-16 animate-bounce text-zinc-500">
+        <a href="#aviso" aria-label="Bajar">
+          <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 5. SECCIÓN DE CITAS -->
-  <section id="reservar" class="py-20 px-4 max-w-4xl mx-auto text-center">
-    <h2 class="text-3xl font-bold mb-2">Agenda tu cita</h2>
-    <p class="text-zinc-400 mb-8">Elige tu horario disponible y confirma tu lugar con anticipo.</p>
-    
-    <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-8">
-      <!-- AQUÍ SE INSERTARÁ EL CALENDARIO DE CAL.COM -->
-      <p class="text-zinc-300 mb-6 text-sm">
-        Selecciona fecha y hora en nuestro calendario en línea o envíanos mensaje directo para confirmar tu anticipo:
-      </p>
-      <a href="https://wa.me/525630472116?text=Hola%20Uriel,%20quiero%20agendar%20una%20cita%20en%20UriCutz%20Barber%20Studio" target="_blank" class="inline-block bg-olive font-bold px-8 py-4 rounded-lg text-base transition">
-        Agendar por WhatsApp 
+  <!-- AVISO DE POLÍTICA DE CITA (DICIEMBRE) -->
+  <section id="aviso" class="px-4 -mt-6 relative z-20 reveal">
+    <div class="max-w-4xl mx-auto glass-card border-[#95a844]/40 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left shadow-2xl">
+      <div class="w-12 h-12 rounded-xl bg-[#95a844]/15 border border-[#95a844]/40 flex items-center justify-center shrink-0 text-[#95a844]">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div>
+        <div class="flex items-center justify-center sm:justify-start gap-2 mb-1">
+          <span class="text-[11px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded bg-olive">Aviso Diciembre</span>
+          <span class="text-xs text-zinc-400">Política de reservación</span>
+        </div>
+        <p class="text-sm text-zinc-200 leading-relaxed">
+          Debido a la <strong>alta demanda en el mes de diciembre</strong>, para confirmar y apartar tu espacio en agenda será necesario realizar un <strong>anticipo previo</strong>. Esto garantiza tu horario exacto.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. EL ESTUDIO -->
+  <section id="nosotros" class="py-24 px-4 max-w-6xl mx-auto reveal">
+    <div class="grid md:grid-cols-12 gap-12 items-center">
+      <div class="md:col-span-6 space-y-6">
+        <span class="text-xs uppercase tracking-[0.25em] olive-accent font-bold">La Experiencia</span>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold leading-tight">
+          Más que un corte, un ritual de precisión.
+        </h2>
+        <p class="text-zinc-400 leading-relaxed">
+          En <strong>UriCutz Barber Studio</strong>, dirigido por <strong>Uriel Anaya</strong>, cada detalle cuenta. Trabajamos bajo agenda para dedicarte el tiempo necesario, cuidando cada transición, contorno y acabado en un ambiente cómodo en Álvaro Obregón.
+        </p>
+
+        <!-- Tarjetas de métricas -->
+        <div class="grid grid-cols-3 gap-4 pt-4">
+          <div class="glass-card p-4 rounded-xl text-center">
+            <p class="font-serif-display text-2xl sm:text-3xl font-bold olive-accent">100%</p>
+            <p class="text-[11px] text-zinc-400 uppercase tracking-wider mt-1">Dedicación</p>
+          </div>
+          <div class="glass-card p-4 rounded-xl text-center">
+            <p class="font-serif-display text-2xl sm:text-3xl font-bold olive-accent">0 min</p>
+            <p class="text-[11px] text-zinc-400 uppercase tracking-wider mt-1">De espera</p>
+          </div>
+          <div class="glass-card p-4 rounded-xl text-center">
+            <p class="font-serif-display text-2xl sm:text-3xl font-bold olive-accent">Top</p>
+            <p class="text-[11px] text-zinc-400 uppercase tracking-wider mt-1">Higiene</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-6 relative">
+        <div class="absolute -inset-2 bg-gradient-to-tr from-[#95a844]/20 to-transparent rounded-2xl blur-lg"></div>
+        <div class="relative rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
+          <img src="img/corte1.jpeg" alt="Detalle de corte en UriCutz" class="w-full h-[420px] object-cover hover:scale-105 transition duration-700">
+          <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-6">
+            <p class="text-sm font-semibold text-white">Uriel Anaya</p>
+            <p class="text-xs olive-accent">Master Barber & Fundador</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SERVICIOS Y PRECIOS CON TABS INTERACTIVOS -->
+  <section id="servicios" class="py-24 px-4 noise-bg border-y border-zinc-900 reveal">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs uppercase tracking-[0.25em] olive-accent font-bold">Menú de Servicios</span>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold mt-2 mb-3">Servicios y Tarifas</h2>
+        <p class="text-zinc-400 text-sm max-w-md mx-auto">Selecciona una categoría para explorar lo que tenemos para tu estilo.</p>
+      </div>
+
+      <!-- BOTONES DE TABS -->
+      <div class="flex justify-center gap-2 sm:gap-3 mb-10 flex-wrap">
+        <button onclick="filterServices('all', this)" class="tab-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm border border-zinc-800 text-zinc-300 transition">
+          Todos los servicios
+        </button>
+        <button onclick="filterServices('cortes', this)" class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm border border-zinc-800 text-zinc-300 hover:border-zinc-600 transition">
+          Cortes & Fade
+        </button>
+        <button onclick="filterServices('extras', this)" class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm border border-zinc-800 text-zinc-300 hover:border-zinc-600 transition">
+          Barba & Detalles
+        </button>
+      </div>
+
+      <!-- GRID DE SERVICIOS -->
+      <div class="grid md:grid-cols-2 gap-6" id="services-grid">
+        <!-- Servicio 1 -->
+        <div class="service-card glass-card p-6 rounded-2xl transition duration-300 flex flex-col justify-between" data-category="cortes">
+          <div>
+            <div class="flex justify-between items-start gap-4 mb-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider bg-[#95a844]/20 olive-accent px-2.5 py-1 rounded-md font-bold">Más solicitado</span>
+                <h3 class="text-xl font-bold mt-2">Corte de Cabello</h3>
+              </div>
+              <span class="font-serif-display text-3xl font-bold olive-accent">$150</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Taper Fade, Low Fade, Mid Fade, corte a tijera y texturizado. Incluye perfilado de contornos a navaja y peinado con producto.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-800/80 flex justify-between items-center">
+            <span class="text-xs text-zinc-400">⏱ 45 min aprox.</span>
+            <button onclick="selectServiceForBooking('Corte de Cabello ($150)')" class="text-xs font-bold olive-accent hover:underline flex items-center gap-1">
+              Elegir este servicio →
+            </button>
+          </div>
+        </div>
+
+        <!-- Servicio 2 -->
+        <div class="service-card glass-card p-6 rounded-2xl transition duration-300 flex flex-col justify-between" data-category="cortes extras">
+          <div>
+            <div class="flex justify-between items-start gap-4 mb-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider bg-zinc-800 text-zinc-300 px-2.5 py-1 rounded-md font-semibold">Paquete completo</span>
+                <h3 class="text-xl font-bold mt-2">Corte + Barba</h3>
+              </div>
+              <span class="text-lg font-bold text-zinc-300">Consultar</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Renovación total: desvanecido a tu elección combinado con rebaje, simetría y ritual de perfilado de barba.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-800/80 flex justify-between items-center">
+            <span class="text-xs text-zinc-400">⏱ 60 min aprox.</span>
+            <button onclick="selectServiceForBooking('Corte + Barba')" class="text-xs font-bold olive-accent hover:underline flex items-center gap-1">
+              Elegir este servicio →
+            </button>
+          </div>
+        </div>
+
+        <!-- Servicio 3 -->
+        <div class="service-card glass-card p-6 rounded-2xl transition duration-300 flex flex-col justify-between" data-category="extras">
+          <div>
+            <div class="flex justify-between items-start gap-4 mb-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider bg-zinc-800 text-zinc-300 px-2.5 py-1 rounded-md font-semibold">Definición</span>
+                <h3 class="text-xl font-bold mt-2">Arreglo de Barba y Ceja</h3>
+              </div>
+              <span class="text-lg font-bold text-zinc-300">Consultar</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Limpieza y alineación precisa con navaja para resaltar las facciones del rostro con acabado natural.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-800/80 flex justify-between items-center">
+            <span class="text-xs text-zinc-400">⏱ 30 min aprox.</span>
+            <button onclick="selectServiceForBooking('Arreglo de Barba y Ceja')" class="text-xs font-bold olive-accent hover:underline flex items-center gap-1">
+              Elegir este servicio →
+            </button>
+          </div>
+        </div>
+
+        <!-- Servicio 4 -->
+        <div class="service-card glass-card p-6 rounded-2xl transition duration-300 flex flex-col justify-between" data-category="extras">
+          <div>
+            <div class="flex justify-between items-start gap-4 mb-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider bg-zinc-800 text-zinc-300 px-2.5 py-1 rounded-md font-semibold">Personalizado</span>
+                <h3 class="text-xl font-bold mt-2">Diseño / Grecas</h3>
+              </div>
+              <span class="text-lg font-bold text-zinc-300">Consultar</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Líneas geométricas o diseños artísticos hechos a mano alzada para darle un toque único a tu fade.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-800/80 flex justify-between items-center">
+            <span class="text-xs text-zinc-400">⏱ +15 min</span>
+            <button onclick="selectServiceForBooking('Corte con Diseño / Grecas')" class="text-xs font-bold olive-accent hover:underline flex items-center gap-1">
+              Elegir este servicio →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. GALERÍA INTERACTIVA CON FILTROS Y LIGHTBOX -->
+  <section id="galeria" class="py-24 px-4 max-w-6xl mx-auto reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+      <div>
+        <span class="text-xs uppercase tracking-[0.25em] olive-accent font-bold">Portafolio Real</span>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold mt-2">Galería de Cortes</h2>
+      </div>
+
+      <!-- Tabs de Galería -->
+      <div class="flex gap-2 flex-wrap">
+        <button onclick="filterGallery('all', this)" class="gal-tab-btn active bg-[#95a844] text-black font-bold px-4 py-2 rounded-lg text-xs transition">
+          Todos (4)
+        </button>
+        <button onclick="filterGallery('fade', this)" class="gal-tab-btn bg-zinc-900 border border-zinc-800 text-zinc-300 px-4 py-2 rounded-lg text-xs hover:border-zinc-600 transition">
+          Taper & Low Fade
+        </button>
+        <button onclick="filterGallery('textura', this)" class="gal-tab-btn bg-zinc-900 border border-zinc-800 text-zinc-300 px-4 py-2 rounded-lg text-xs hover:border-zinc-600 transition">
+          Textura & Crop
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="gallery-grid">
+      <!-- Foto 1 -->
+      <div class="gallery-item group relative rounded-2xl overflow-hidden border border-zinc-800 cursor-pointer" data-style="fade" onclick="openLightbox('img/corte1.jpeg', 'Taper Fade con contorno definido')">
+        <img src="img/corte1.jpeg" class="h-80 w-full object-cover group-hover:scale-110 transition duration-500" alt="Taper Fade UriCutz">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-4">
+          <span class="text-[10px] uppercase tracking-wider olive-accent font-bold">Taper Fade</span>
+          <p class="text-sm font-semibold text-white">Ver en grande ↗</p>
+        </div>
+      </div>
+
+      <!-- Foto 2 -->
+      <div class="gallery-item group relative rounded-2xl overflow-hidden border border-zinc-800 cursor-pointer" data-style="textura" onclick="openLightbox('img/corte2.jpeg', 'Low Fade con textura superior')">
+        <img src="img/corte2.jpeg" class="h-80 w-full object-cover group-hover:scale-110 transition duration-500" alt="Low Fade Textura UriCutz">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-4">
+          <span class="text-[10px] uppercase tracking-wider olive-accent font-bold">Textura & Crop</span>
+          <p class="text-sm font-semibold text-white">Ver en grande ↗</p>
+        </div>
+      </div>
+
+      <!-- Foto 3 -->
+      <div class="gallery-item group relative rounded-2xl overflow-hidden border border-zinc-800 cursor-pointer" data-style="fade" onclick="openLightbox('img/corte3.jpeg', 'Mid Fade limpio a navaja')">
+        <img src="img/corte3.jpeg" class="h-80 w-full object-cover group-hover:scale-110 transition duration-500" alt="Mid Fade UriCutz">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-4">
+          <span class="text-[10px] uppercase tracking-wider olive-accent font-bold">Mid Fade</span>
+          <p class="text-sm font-semibold text-white">Ver en grande ↗</p>
+        </div>
+      </div>
+
+      <!-- Foto 4 -->
+      <div class="gallery-item group relative rounded-2xl overflow-hidden border border-zinc-800 cursor-pointer" data-style="textura" onclick="openLightbox('img/corte4.jpeg', 'Desvanecido clásico con volumen')">
+        <img src="img/corte4.jpeg" class="h-80 w-full object-cover group-hover:scale-110 transition duration-500" alt="Fade Clásico UriCutz">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-4">
+          <span class="text-[10px] uppercase tracking-wider olive-accent font-bold">Fade & Volumen</span>
+          <p class="text-sm font-semibold text-white">Ver en grande ↗</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-10">
+      <a href="https://instagram.com/uricutz" target="_blank" class="inline-flex items-center gap-2 glass-card px-6 py-3 rounded-full text-sm text-zinc-200 hover:text-[#95a844] transition">
+        <span>Ver más trabajos en Instagram <strong>@uricutz</strong></span>
       </a>
     </div>
   </section>
 
-  <!-- 6. UBICACIÓN, HORARIOS Y CONTACTO -->
-  <section id="contacto" class="py-20 px-4 bg-zinc-950 border-t border-zinc-900">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-start">
-      <div>
-        <span class="text-xs uppercase tracking-widest olive-accent font-bold">Ubicación y Contacto</span>
-        <h2 class="text-3xl font-bold mt-1 mb-6">Visítanos en el estudio</h2>
-        
-        <div class="space-y-6 text-zinc-300">
-          <div>
-            <p class="text-sm text-zinc-500 uppercase tracking-wider font-semibold">Dirección</p>
-            <p class="text-lg font-medium text-white">Prolongación 5 de Mayo No. 16</p>
-            <p>Álvaro Obregón, CDMX</p>
-          </div>
-          
-          <div>
-            <p class="text-sm text-zinc-500 uppercase tracking-wider font-semibold">Horario de atención</p>
-            <div class="grid grid-cols-2 gap-2 mt-1 text-sm bg-zinc-900/60 p-4 rounded-lg border border-zinc-800 max-w-md">
-              <span class="font-medium text-white">Lunes a Sábado:</span>
-              <span>11:00 AM – 9:00 PM</span>
-              <span class="font-medium text-white">Domingo:</span>
-              <span>11:00 AM – 6:00 PM</span>
-            </div>
-            <p class="text-xs text-zinc-500 mt-2">⏱ Atención preferente con cita previa.</p>
-          </div>
+  <!-- 5. ASISTENTE INTERACTIVO DE RESERVA -->
+  <section id="reservar" class="py-24 px-4 bg-zinc-950 border-t border-zinc-900 reveal">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs uppercase tracking-[0.25em] olive-accent font-bold">Reservación Rápida</span>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold mt-2 mb-3">Agenda tu Cita</h2>
+        <p class="text-zinc-400 text-sm">Configura tu solicitud en 15 segundos y envíala directo al WhatsApp del estudio para confirmar tu anticipo.</p>
+      </div>
 
+      <div class="glass-card border-[#95a844]/30 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <div class="grid sm:grid-cols-2 gap-5 mb-6">
           <div>
-            <p class="text-sm text-zinc-500 uppercase tracking-wider font-semibold">Contacto Directo</p>
-            <p class="text-lg font-medium text-white">📞 56 3047 2116</p>
-            <p class="text-sm text-zinc-400">Instagram: <a href="https://www.instagram.com/uri.cutz?cnvx=MWljM2UzdzJvMXJzdA==" target="_blank" class="olive-accent hover:underline">@uricutz</a></p>
+            <label class="block text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-2">Tu Nombre</label>
+            <input type="text" id="client-name" placeholder="Ej. Carlos Hernández" class="w-full bg-black/70 border border-zinc-800 focus:border-[#95a844] rounded-xl px-4 py-3 text-sm text-white outline-none transition">
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-2">Servicio deseado</label>
+            <select id="client-service" class="w-full bg-black/70 border border-zinc-800 focus:border-[#95a844] rounded-xl px-4 py-3 text-sm text-white outline-none transition">
+              <option value="Corte de Cabello ($150)">Corte de Cabello ($150)</option>
+              <option value="Corte + Barba">Corte + Barba</option>
+              <option value="Arreglo de Barba y Ceja">Arreglo de Barba y Ceja</option>
+              <option value="Corte con Diseño / Grecas">Corte con Diseño / Grecas</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-2">Día preferido</label>
+            <input type="date" id="client-date" class="w-full bg-black/70 border border-zinc-800 focus:border-[#95a844] rounded-xl px-4 py-3 text-sm text-white outline-none transition">
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-2">Horario aproximado</label>
+            <select id="client-time" class="w-full bg-black/70 border border-zinc-800 focus:border-[#95a844] rounded-xl px-4 py-3 text-sm text-white outline-none transition">
+              <option value="Por la mañana (11:00 AM - 2:00 PM)">Mañana (11:00 AM - 2:00 PM)</option>
+              <option value="Por la tarde (2:00 PM - 6:00 PM)">Tarde (2:00 PM - 6:00 PM)</option>
+              <option value="Por la noche (6:00 PM - 9:00 PM)">Noche (6:00 PM - 9:00 PM)</option>
+            </select>
           </div>
         </div>
 
-        <div class="flex flex-wrap gap-4 mt-8">
-          <a href="https://wa.me/525630472116" target="_blank" class="bg-olive font-bold px-6 py-3 rounded-lg text-sm transition">Enviar WhatsApp</a>
-          <a href="https://www.google.com/maps/search/?api=1&query=Prolongacion+5+de+Mayo+16+Alvaro+Obregon+CDMX" target="_blank" class="border border-zinc-700 hover:border-white px-6 py-3 rounded-lg text-sm transition">Abrir en Google Maps</a>
+        <button onclick="sendWhatsAppBooking()" class="w-full bg-olive font-bold py-4 rounded-xl text-base transition duration-300 flex items-center justify-center gap-2 shadow-lg">
+          <span>Enviar solicitud y datos de anticipo por WhatsApp</span>
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        </button>
+        <p class="text-center text-xs text-zinc-500 mt-4">
+          Te responderemos al instante con disponibilidad exacta y los datos para tu anticipo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. UBICACIÓN, HORARIOS Y CONTACTO -->
+  <section id="contacto" class="py-24 px-4 max-w-6xl mx-auto reveal">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <span class="text-xs uppercase tracking-[0.25em] olive-accent font-bold">Ubicación y Horarios</span>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold mt-2 mb-6">Visítanos en el estudio</h2>
+        
+        <div class="space-y-5">
+          <div class="glass-card p-5 rounded-2xl">
+            <p class="text-xs text-zinc-400 uppercase tracking-wider font-semibold mb-1">Dirección</p>
+            <p class="text-base font-semibold text-white">Prolongación 5 de Mayo No. 16</p>
+            <p class="text-sm text-zinc-400">Álvaro Obregón, CDMX</p>
+          </div>
+          
+          <div class="glass-card p-5 rounded-2xl">
+            <p class="text-xs text-zinc-400 uppercase tracking-wider font-semibold mb-3">Horario de Atención</p>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between border-b border-zinc-800 pb-2">
+                <span class="text-zinc-300">Lunes a Sábado</span>
+                <span class="font-semibold olive-accent">11:00 AM – 9:00 PM</span>
+              </div>
+              <div class="flex justify-between pt-1">
+                <span class="text-zinc-300">Domingo</span>
+                <span class="font-semibold olive-accent">11:00 AM – 6:00 PM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Prolongacion+5+de+Mayo+16+Alvaro+Obregon+CDMX" target="_blank" class="bg-olive font-bold px-6 py-3 rounded-xl text-sm transition">
+              Abrir en Google Maps
+            </a>
+            <a href="tel:+525630472116" class="glass-card px-6 py-3 rounded-xl text-sm font-medium text-white transition">
+              Llamar: 56 3047 2116
+            </a>
+          </div>
         </div>
       </div>
       
-      <!-- Mapa Integrado -->
-      <div class="rounded-xl overflow-hidden border border-zinc-800 h-80 bg-zinc-900 shadow-lg">
+      <div class="rounded-2xl overflow-hidden border border-zinc-800 h-96 bg-zinc-900 shadow-2xl">
         <iframe src="https://www.google.com/maps?q=Prolongacion+5+de+Mayo+16,+Alvaro+Obregon,+CDMX&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="border-t border-zinc-900 py-8 text-center text-xs text-zinc-500">
-    <p>© 2026 UriCutz Barber Studio • Tu imagen, mi arte.</p>
+  <footer class="border-t border-zinc-900 py-10 px-4 text-center text-xs text-zinc-500">
+    <p class="font-serif-display text-base text-zinc-300 mb-1">UriCutz Barber Studio</p>
+    <p>© 2026 Todos los derechos reservados • Tu imagen, mi arte.</p>
   </footer>
 
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a href="https://wa.me/525630472116?text=Hola%20Uriel,%20me%20interesa%20agendar%20una%20cita%20en%20UriCutz" target="_blank" aria-label="WhatsApp" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] text-black flex items-center justify-center shadow-2xl hover:scale-110 transition duration-300">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+  </a>
+
+  <!-- MODAL LIGHTBOX PARA FOTOS -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 hidden items-center justify-center p-4 backdrop-blur-md" onclick="closeLightbox()">
+    <div class="max-w-xl w-full text-center" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="Vista previa" class="max-h-[75vh] mx-auto rounded-2xl border border-zinc-800 shadow-2xl">
+      <p id="lightbox-caption" class="text-white font-medium mt-4"></p>
+      <button onclick="closeLightbox()" class="mt-4 text-xs uppercase tracking-widest olive-accent border border-[#95a844]/40 px-5 py-2 rounded-full">
+        Cerrar vista ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- SCRIPTS DE INTERACTIVIDAD -->
+  <script>
+    // 1. Navbar con efecto vidrio al hacer scroll
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('nav-container');
+      if (window.scrollY > 40) {
+        nav.classList.add('bg-black/85', 'backdrop-blur-xl', 'border', 'border-zinc-800/80', 'shadow-2xl');
+      } else {
+        nav.classList.remove('bg-black/85', 'backdrop-blur-xl', 'border', 'border-zinc-800/80', 'shadow-2xl');
+      }
+    });
+
+    // 2. Animación Reveal al bajar
+    const reveals = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+      reveals.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 80) {
+          el.classList.add('active');
+        }
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    // 3. Tabs de Servicios
+    function filterServices(category, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.service-card').forEach(card => {
+        const cats = card.getAttribute('data-category');
+        if (category === 'all' || cats.includes(category)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 4. Tabs de Galería
+    function filterGallery(style, btn) {
+      document.querySelectorAll('.gal-tab-btn').forEach(b => {
+        b.classList.remove('bg-[#95a844]', 'text-black', 'font-bold');
+        b.classList.add('bg-zinc-900', 'text-zinc-300');
+      });
+      btn.classList.remove('bg-zinc-900', 'text-zinc-300');
+      btn.classList.add('bg-[#95a844]', 'text-black', 'font-bold');
+
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        if (style === 'all' || item.getAttribute('data-style') === style) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // 5. Lightbox de Galería
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    // 6. Preseleccionar servicio desde las tarjetas y bajar al formulario
+    function selectServiceForBooking(serviceName) {
+      const select = document.getElementById('client-service');
+      select.value = serviceName;
+      document.getElementById('reservar').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 7. Generar mensaje dinámico de WhatsApp
+    function sendWhatsAppBooking() {
+      const name = document.getElementById('client-name').value.trim() || 'un cliente';
+      const service = document.getElementById('client-service').value;
+      const date = document.getElementById('client-date').value || 'lo antes posible';
+      const time = document.getElementById('client-time').value;
+
+      const text = `Hola Uriel, soy *${name}*. Me gustaría agendar una cita en *UriCutz Barber Studio*:\n\n• *Servicio:* ${service}\n• *Fecha:* ${date}\n• *Horario:* ${time}\n\nQuedo atento para realizar mi anticipo y confirmar mi lugar.`;
+      const url = `https://wa.me/525630472116?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    }
+  </script>
 </body>
 </html>
