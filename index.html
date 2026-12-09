@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UriCutz Barber Studio | Tu imagen, mi arte</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #0b0b0b; color: #f5f5f5; font-family: system-ui, -apple-system, sans-serif; }
+    .olive-accent { color: #95a844; }
+    .bg-olive { background-color: #8b9d3e; color: #0b0b0b; }
+    .bg-olive:hover { background-color: #9eb347; }
+    .border-olive { border-color: #8b9d3e; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- NAVEGACIÓN -->
+  <header class="fixed w-full top-0 z-50 bg-black/90 backdrop-blur border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="#" class="text-xl font-extrabold tracking-wider">
+        Uri<span class="olive-accent">Cutz</span> <span class="text-xs font-normal tracking-widest text-zinc-400 block sm:inline">BARBER STUDIO</span>
+      </a>
+      <nav class="hidden md:flex space-x-6 text-sm text-zinc-300">
+        <a href="#nosotros" class="hover:text-white">Estudio</a>
+        <a href="#servicios" class="hover:text-white">Servicios</a>
+        <a href="#galeria" class="hover:text-white">Galería</a>
+        <a href="#contacto" class="hover:text-white">Ubicación y Horarios</a>
+      </nav>
+      <a href="#reservar" class="bg-olive font-bold text-sm px-4 py-2 rounded transition">Agendar cita</a>
+    </div>
+  </header>
+
+  <!-- 1. PORTADA (HERO) -->
+  <section class="relative min-h-screen flex items-center justify-center text-center px-4 pt-20 bg-cover bg-center" 
+           style="background-image: linear-gradient(rgba(0,0,0,0.78), rgba(11,11,11,1)), url('img/fondo.jpg');">
+    <div class="max-w-3xl">
+      <span class="inline-block border border-olive/60 bg-zinc-900/90 text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-5 olive-accent font-semibold">
+        Agenda abierta • Álvaro Obregón, CDMX
+      </span>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-3">
+        UriCutz Barber Studio
+      </h1>
+      <p class="text-xl md:text-2xl olive-accent font-medium italic mb-6">
+        “Tu imagen, mi arte.”
+      </p>
+      <p class="text-zinc-300 text-base md:text-lg mb-8 max-w-xl mx-auto">
+        Especialistas en desvanecidos limpios, textura y cortes modernos. Aparta tu lugar en línea sin esperar filas.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#reservar" class="bg-olive font-bold px-8 py-3.5 rounded text-base transition">Agendar tu cita</a>
+        <a href="#servicios" class="border border-zinc-700 hover:border-white px-8 py-3.5 rounded text-base transition">Ver precios</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVISO DE POLÍTICA DE CITA -->
+  <div class="bg-zinc-900 border-y border-olive/40 py-4 px-4 text-center">
+    <p class="text-sm text-zinc-200 max-w-3xl mx-auto">
+      <span class="bg-olive text-xs font-bold uppercase px-2 py-0.5 rounded mr-2">Aviso importante</span>
+      Debido a la <strong>alta demanda en el mes de diciembre</strong>, para confirmar y apartar tu espacio en agenda será necesario realizar un <strong>anticipo previo</strong>. Esto garantiza tu horario.
+    </p>
+  </div>
+
+  <!-- 2. ESTUDIO Y BARBERO -->
+  <section id="nosotros" class="py-20 px-4 max-w-6xl mx-auto border-b border-zinc-900">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="text-xs uppercase tracking-widest olive-accent font-bold">Sobre el estudio</span>
+        <h2 class="text-3xl font-bold mt-1 mb-4">Precisión y detalle detrás de cada corte</h2>
+        <p class="text-zinc-400 leading-relaxed mb-6">
+          En <strong>UriCutz Barber Studio</strong>, dirigido por <strong>Uriel Anaya</strong>, cada servicio está pensado para resaltar tu estilo personal en un ambiente cómodo, limpio y puntual en Álvaro Obregón.
+        </p>
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-zinc-800">
+          <div>
+            <p class="text-2xl font-bold olive-accent">100%</p>
+            <p class="text-xs text-zinc-400 uppercase">Atención personalizada</p>
+          </div>
+          <div>
+            <p class="text-2xl font-bold olive-accent">Cita</p>
+            <p class="text-xs text-zinc-400 uppercase">Horario garantizado</p>
+          </div>
+          <div>
+            <p class="text-2xl font-bold olive-accent">CDMX</p>
+            <p class="text-xs text-zinc-400 uppercase">Álvaro Obregón</p>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-xl overflow-hidden border border-zinc-800">
+        <img src="img/corte1.jpeg" alt="Trabajo en UriCutz Barber Studio" class="w-full h-80 object-cover">
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SERVICIOS Y PRECIOS -->
+  <section id="servicios" class="py-20 px-4 max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold mb-2">Servicios y Precios</h2>
+      <p class="text-zinc-400">Calidad profesional a precio justo.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-zinc-900/70 border border-olive/50 p-6 rounded-xl flex justify-between items-start">
+        <div>
+          <h3 class="text-xl font-bold">Corte de cabello</h3>
+          <p class="text-sm text-zinc-400 mt-1">Taper Fade, Low Fade, Mid Fade, tijera y texturizado con acabado limpio a navaja.</p>
+          <span class="inline-block text-xs olive-accent mt-3">⏱ 45 min • Incluye styling</span>
+        </div>
+        <span class="text-3xl font-extrabold olive-accent">$150</span>
+      </div>
+      <div class="bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl flex justify-between items-start">
+        <div>
+          <h3 class="text-xl font-bold">Corte + Barba</h3>
+          <p class="text-sm text-zinc-400 mt-1">Desvanecido completo más perfilado y rebaje de barba con toalla.</p>
+          <span class="inline-block text-xs text-zinc-500 mt-3">⏱ 60 min</span>
+        </div>
+        <span class="text-xl font-bold text-zinc-400">Consultar</span>
+      </div>
+      <div class="bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl flex justify-between items-start">
+        <div>
+          <h3 class="text-xl font-bold">Arreglo de barba y ceja</h3>
+          <p class="text-sm text-zinc-400 mt-1">Definición de contornos con navaja y productos hidratantes.</p>
+          <span class="inline-block text-xs text-zinc-500 mt-3">⏱ 30 min</span>
+        </div>
+        <span class="text-xl font-bold text-zinc-400">Consultar</span>
+      </div>
+      <div class="bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl flex justify-between items-start">
+        <div>
+          <h3 class="text-xl font-bold">Diseño / Grecas</h3>
+          <p class="text-sm text-zinc-400 mt-1">Líneas y detalles personalizados añadidos a tu corte.</p>
+          <span class="inline-block text-xs text-zinc-500 mt-3">⏱ 15 min extra</span>
+        </div>
+        <span class="text-xl font-bold text-zinc-400">Consultar</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. GALERÍA DE CORTES REALES -->
+  <section id="galeria" class="py-20 px-4 bg-zinc-950 border-y border-zinc-900">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-bold mb-2">Galería de Cortes</h2>
+        <p class="text-zinc-400">Resultados reales realizados en UriCutz.</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <img src="img/corte1.jpeg" class="rounded-lg h-72 w-full object-cover border border-zinc-800 hover:scale-[1.02] transition" alt="Taper Fade UriCutz">
+        <img src="img/corte2.jpeg" class="rounded-lg h-72 w-full object-cover border border-zinc-800 hover:scale-[1.02] transition" alt="Low Fade Textura UriCutz">
+        <img src="img/corte3.jpeg" class="rounded-lg h-72 w-full object-cover border border-zinc-800 hover:scale-[1.02] transition" alt="Mid Fade UriCutz">
+        <img src="img/corte4.jpeg" class="rounded-lg h-72 w-full object-cover border border-zinc-800 hover:scale-[1.02] transition" alt="Fade Clásico UriCutz">
+      </div>
+      <div class="text-center mt-8">
+        <a href="https://www.instagram.com/uri.cutz?cnvx=MWljM2UzdzJvMXJzdA==" target="_blank" class="inline-block border border-zinc-700 hover:border-olive px-6 py-2.5 rounded-full text-sm text-zinc-300 transition">
+          Ver más trabajos en Instagram (@uricutz)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SECCIÓN DE CITAS -->
+  <section id="reservar" class="py-20 px-4 max-w-4xl mx-auto text-center">
+    <h2 class="text-3xl font-bold mb-2">Agenda tu cita</h2>
+    <p class="text-zinc-400 mb-8">Elige tu horario disponible y confirma tu lugar con anticipo.</p>
+    
+    <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-8">
+      <!-- AQUÍ SE INSERTARÁ EL CALENDARIO DE CAL.COM -->
+      <p class="text-zinc-300 mb-6 text-sm">
+        Selecciona fecha y hora en nuestro calendario en línea o envíanos mensaje directo para confirmar tu anticipo:
+      </p>
+      <a href="https://wa.me/525630472116?text=Hola%20Uriel,%20quiero%20agendar%20una%20cita%20en%20UriCutz%20Barber%20Studio" target="_blank" class="inline-block bg-olive font-bold px-8 py-4 rounded-lg text-base transition">
+        Agendar por WhatsApp 
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. UBICACIÓN, HORARIOS Y CONTACTO -->
+  <section id="contacto" class="py-20 px-4 bg-zinc-950 border-t border-zinc-900">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-start">
+      <div>
+        <span class="text-xs uppercase tracking-widest olive-accent font-bold">Ubicación y Contacto</span>
+        <h2 class="text-3xl font-bold mt-1 mb-6">Visítanos en el estudio</h2>
+        
+        <div class="space-y-6 text-zinc-300">
+          <div>
+            <p class="text-sm text-zinc-500 uppercase tracking-wider font-semibold">Dirección</p>
+            <p class="text-lg font-medium text-white">Prolongación 5 de Mayo No. 16</p>
+            <p>Álvaro Obregón, CDMX</p>
+          </div>
+          
+          <div>
+            <p class="text-sm text-zinc-500 uppercase tracking-wider font-semibold">Horario de atención</p>
+            <div class="grid grid-cols-2 gap-2 mt-1 text-sm bg-zinc-900/60 p-4 rounded-lg border border-zinc-800 max-w-md">
+              <span class="font-medium text-white">Lunes a Sábado:</span>
+              <span>11:00 AM – 9:00 PM</span>
+              <span class="font-medium text-white">Domingo:</span>
+              <span>11:00 AM – 6:00 PM</span>
+            </div>
+            <p class="text-xs text-zinc-500 mt-2">⏱ Atención preferente con cita previa.</p>
+          </div>
+
+          <div>
+            <p class="text-sm text-zinc-500 uppercase tracking-wider font-semibold">Contacto Directo</p>
+            <p class="text-lg font-medium text-white">📞 56 3047 2116</p>
+            <p class="text-sm text-zinc-400">Instagram: <a href="https://www.instagram.com/uri.cutz?cnvx=MWljM2UzdzJvMXJzdA==" target="_blank" class="olive-accent hover:underline">@uricutz</a></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-4 mt-8">
+          <a href="https://wa.me/525630472116" target="_blank" class="bg-olive font-bold px-6 py-3 rounded-lg text-sm transition">Enviar WhatsApp</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Prolongacion+5+de+Mayo+16+Alvaro+Obregon+CDMX" target="_blank" class="border border-zinc-700 hover:border-white px-6 py-3 rounded-lg text-sm transition">Abrir en Google Maps</a>
+        </div>
+      </div>
+      
+      <!-- Mapa Integrado -->
+      <div class="rounded-xl overflow-hidden border border-zinc-800 h-80 bg-zinc-900 shadow-lg">
+        <iframe src="https://www.google.com/maps?q=Prolongacion+5+de+Mayo+16,+Alvaro+Obregon,+CDMX&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-zinc-900 py-8 text-center text-xs text-zinc-500">
+    <p>© 2026 UriCutz Barber Studio • Tu imagen, mi arte.</p>
+  </footer>
+
+</body>
+</html>
